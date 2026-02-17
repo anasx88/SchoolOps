@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>منصة التشغيل المدرسي الذكية — عرض مبدئي للوكلاء</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a30;
+      --card:#101f3b;
+      --muted:#93a4c7;
+      --text:#e9f0ff;
+      --line:rgba(255,255,255,.10);
+      --accent:#4ea1ff;
+      --accent2:#46e6b0;
+      --warning:#ffcc66;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --radius2:22px;
+      --max:1100px;
+      --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:
+        radial-gradient(900px 420px at 10% 0%, rgba(78,161,255,.20), transparent 60%),
+        radial-gradient(900px 420px at 90% 0%, rgba(70,230,176,.16), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.7;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 70px}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:18px 18px; border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(16,31,59,.75), rgba(16,31,59,.35));
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      position:sticky; top:14px; backdrop-filter: blur(10px);
+      z-index:10;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 25px rgba(78,161,255,.25);
+    }
+    .brand h1{margin:0; font-size:16px; letter-spacing:.2px}
+    .brand p{margin:0; color:var(--muted); font-size:12px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted);
+      background:rgba(255,255,255,.04);
+      font-size:12px;
+    }
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .hero{grid-template-columns:1fr} header{position:static} }
+    .panel{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,26,48,.80), rgba(15,26,48,.35));
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      margin-bottom:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .dot{width:9px; height:9px; border-radius:99px; background:var(--accent)}
+    h2{margin:0 0 10px; font-size:28px; line-height:1.25}
+    .lead{margin:0; color:rgba(233,240,255,.88); font-size:15px}
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      text-decoration:none;
+      font-weight:600;
+      font-size:13px;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(78,161,255,.95), rgba(70,230,176,.70));
+      border:0;
+      color:#06101f;
+    }
+    .btn small{font-weight:500; opacity:.9}
+    .grid{
+      margin-top:14px;
+      display:grid; gap:12px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .card{
+      grid-column: span 6;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(16,31,59,.75), rgba(16,31,59,.35));
+      border-radius:var(--radius);
+      padding:18px;
+    }
+    .card.wide{grid-column: span 12}
+    .card h3{margin:0 0 8px; font-size:16px}
+    .muted{color:var(--muted); font-size:13px; margin:0}
+    ul{margin:10px 0 0; padding:0 18px 0 0}
+    li{margin:6px 0}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:12px;
+      margin-inline-end:8px;
+      margin-top:8px;
+    }
+    .tag b{color:var(--text); font-weight:700}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin-top:26px;
+      margin-bottom:10px;
+    }
+    .sectionTitle h2{font-size:18px; margin:0}
+    .sectionTitle span{color:var(--muted); font-size:12px}
+    .steps{
+      counter-reset: step;
+      display:grid; gap:12px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .step{
+      grid-column: span 4;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(16,31,59,.75), rgba(16,31,59,.35));
+      border-radius:var(--radius);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    @media (max-width: 920px){ .step{grid-column: span 12} .card{grid-column: span 12} }
+    .step:before{
+      counter-increment: step;
+      content: counter(step);
+      position:absolute;
+      top:12px; inset-inline-start:12px;
+      width:34px; height:34px;
+      border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(78,161,255,.20);
+      border:1px solid rgba(78,161,255,.35);
+      color:var(--text);
+      font-weight:800;
+    }
+    .step h4{margin:0 0 6px; padding-inline-start:44px; font-size:14px}
+    .step p{margin:0; padding-inline-start:44px; color:var(--muted); font-size:13px}
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+    }
+    th, td{
+      padding:12px 12px;
+      border-bottom:1px solid var(--line);
+      text-align:right;
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{color:rgba(233,240,255,.92); background:rgba(255,255,255,.04); font-weight:800}
+    tr:last-child td{border-bottom:0}
+    .callout{
+      border:1px solid rgba(255,204,102,.25);
+      background:linear-gradient(180deg, rgba(255,204,102,.10), rgba(16,31,59,.35));
+      border-radius:var(--radius);
+      padding:16px;
+      margin-top:12px;
+    }
+    .callout b{color:var(--warning)}
+    .footer{
+      margin-top:26px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,26,48,.80), rgba(15,26,48,.35));
+      border-radius:var(--radius2);
+      padding:18px;
+      display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    }
+    .small{font-size:12px; color:var(--muted); margin:0}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>منصة التشغيل المدرسي الذكية</h1>
+          <p>عرض مبدئي لوكلاء المدارس — هدفه أخذ الانطباع قبل البناء</p>
+        </div>
+      </div>
+      <div class="pill">الإصدار: <span class="mono">Pitch v0.1</span></div>
+    </header>
+
+    <section class="hero">
+      <div class="panel">
+        <div class="kicker"><span class="dot"></span> من الألم اليومي إلى منصة واحدة</div>
+        <h2>بدل 6 أدوات متفرقة… <br>أداة واحدة تُخفف ضغط التشغيل</h2>
+        <p class="lead">
+          الفكرة: منصة موحّدة تساعد وكيل المدرسة على بناء الجدول، معالجة الغياب والبديل، توزيع الأنصبة،
+          وإصدار التقارير — من مكان واحد وبطريقة بسيطة.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#questions">أريد رأيك السريع (3 دقائق)</a>
+          <a class="btn" href="#core">عرض الأدوات الأساسية</a>
+          <a class="btn" href="#luxury">الأدوات الاحترافية (Luxury)</a>
+        </div>
+
+        <div style="margin-top:14px">
+          <span class="tag"><b>الفئة المستهدفة:</b> وكيل الشؤون التعليمية</span>
+          <span class="tag"><b>المنصة:</b> إضافة Chrome</span>
+          <span class="tag"><b>مبدأ أمان:</b> تشغيل محلي أولًا</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kicker"><span class="dot" style="background:var(--accent2)"></span> لماذا الآن؟</div>
+        <h3 style="margin:0 0 10px; font-size:18px;">مؤشرات سوقية من الميدان</h3>
+        <ul>
+          <li>مدارس حكومية تدفع من حسابها الخاص لأكثر من <b>6 أدوات</b>.</li>
+          <li>إجمالي الإنفاق السنوي على أدوات التشغيل قد يصل إلى <b>1500 ريال</b>.</li>
+          <li>الهدف: تجميع الأدوات الأكثر ألمًا في منصة واحدة.</li>
+        </ul>
+
+        <div class="callout">
+          <b>سؤال محوري:</b> إذا جمّعنا الأدوات الأساسية في منصة واحدة مع تجربة استخدام قوية… هل ستستبدلون الأدوات الحالية؟
+        </div>
+
+        <p class="muted" style="margin-top:12px;">
+          *هذه الصفحة ليست وعدًا نهائيًا بالميزات؛ هي عرض للتحقق من الطلب وتحديد الأولويات.
+        </p>
+      </div>
+    </section>
+
+    <div class="sectionTitle" id="problem">
+      <h2>1) المشكلة الواقعية</h2>
+      <span>ما يحدث اليوم داخل المدرسة</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>الجدول</h3>
+        <p class="muted">توليد الجدول + تعديلات متكررة + ضغط قبل بداية الفصل.</p>
+        <ul>
+          <li>وقت طويل لبناء جدول “مقبول”.</li>
+          <li>تعارضات معلم/قاعة تظهر متأخرًا.</li>
+          <li>كل تعديل طارئ قد يهدم أجزاء من الجدول.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>التشغيل اليومي</h3>
+        <p class="muted">غياب وبدائل وتقارير… غالبًا تُدار يدويًا أو بأدوات متفرقة.</p>
+        <ul>
+          <li>غياب مفاجئ = بحث يدوي عن بديل.</li>
+          <li>توزيع الأنصبة غير واضح/غير عادل أحيانًا.</li>
+          <li>تقارير تُجهز يدويًا وتستهلك الوقت.</li>
+        </ul>
+      </div>
+      <div class="card wide">
+        <h3>الخلاصة</h3>
+        <p class="muted">الضغط ليس في “أداة واحدة”؛ الضغط في تشتت التشغيل على 6+ أدوات ومهام متكررة.</p>
+      </div>
+    </div>
+
+    <div class="sectionTitle">
+      <h2>2) الحل المقترح</h2>
+      <span>منصة تشغيل موحّدة</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h4>إدخال البيانات</h4>
+        <p>إدخال/استيراد بيانات المعلمين والفصول والمواد والحصص — بأسلوب مبسّط.</p>
+      </div>
+      <div class="step">
+        <h4>توليد الجدول</h4>
+        <p>توليد تلقائي + كشف تعارضات + إمكانية تعديل يدوي سريع دون فوضى.</p>
+      </div>
+      <div class="step">
+        <h4>تشغيل يومي</h4>
+        <p>غياب/بدائل/أنصبة/تقارير — من نفس المكان وبسجل تغييرات واضح.</p>
+      </div>
+    </div>
+
+    <div class="sectionTitle" id="core">
+      <h2>3) الأدوات الأساسية (Core)</h2>
+      <span>تحل الألم المباشر</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>الجدول الذكي</h3>
+        <ul>
+          <li>توليد جدول تلقائي وفق قيود أساسية.</li>
+          <li>تعديل يدوي مرن بعد التوليد.</li>
+          <li>قفل يمنع حفظ جدول “به أخطاء”.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>كشف التعارضات</h3>
+        <ul>
+          <li>تنبيهات فورية لتعارض معلم/قاعة/فصل.</li>
+          <li>تقرير أخطاء قابل للطباعة.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>إدارة الغياب والبديل</h3>
+        <ul>
+          <li>تسجيل الغياب بسرعة.</li>
+          <li>اقتراح بدائل وفق قواعد بسيطة.</li>
+          <li>سجل تغييرات لكل حالة.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>توزيع الأنصبة</h3>
+        <ul>
+          <li>حساب نصاب كل معلم تلقائيًا.</li>
+          <li>تنبيه تجاوز/نقص.</li>
+          <li>مؤشر عدالة مبدئي.</li>
+        </ul>
+      </div>
+      <div class="card wide">
+        <h3>تقارير فورية</h3>
+        <p class="muted">PDF جاهز للطباعة الرسمية</p>
+        <ul>
+          <li>جدول لكل معلم / لكل فصل / للقاعات.</li>
+          <li>ملخص الأنصبة.</li>
+          <li>ملخص تغييرات الأسبوع.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sectionTitle" id="luxury">
+      <h2>4) الأدوات الاحترافية (Luxury)</h2>
+      <span>تعزز الالتصاق والانبهار</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Heatmap أداء الجدول</h3>
+        <p class="muted">رؤية بصرية للأيام الثقيلة وتتابع المواد المرهقة.</p>
+        <ul>
+          <li>كشف ازدحام الحصص في يوم واحد.</li>
+          <li>تحسين توزيع المواد الصعبة.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>زر “حل طارئ”</h3>
+        <p class="muted">اقتراحات فورية عند الغياب أو تغيير مفاجئ.</p>
+        <ul>
+          <li>اقتراح بديل.</li>
+          <li>اقتراح دمج/إعادة توزيع مؤقت.</li>
+        </ul>
+      </div>
+      <div class="card wide">
+        <h3>سجل تغييرات احترافي (Audit Log)</h3>
+        <ul>
+          <li>من عدّل؟ متى؟ ماذا تغيّر؟</li>
+          <li>الرجوع لإصدار سابق عند الحاجة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sectionTitle" id="compare">
+      <h2>5) الفرق عن الوضع الحالي</h2>
+      <span>مقارنة مختصرة</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الوضع الحالي</th>
+          <th>المنصة المقترحة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>6 أدوات أو أكثر بواجهات مختلفة</td>
+          <td>منصة واحدة موحدة</td>
+        </tr>
+        <tr>
+          <td>تشغيل يومي يدوي أو مشتت</td>
+          <td>غياب/بديل/أنصبة/تقارير في نفس النظام</td>
+        </tr>
+        <tr>
+          <td>تعارضات تظهر متأخرًا</td>
+          <td>كشف تعارضات فوري قبل اعتماد الجدول</td>
+        </tr>
+        <tr>
+          <td>تقارير تُجهز يدويًا</td>
+          <td>تقارير PDF فورية للطباعة</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sectionTitle" id="questions">
+      <h2>6) أسئلة سريعة للتحقق (للوكيل)</h2>
+      <span>هذه أهم فقرة في العرض</span>
+    </div>
+
+    <div class="grid">
+      <div class="card wide">
+        <h3>لو سمحت… أحتاج رأيك في 5 نقاط</h3>
+        <ol style="margin:10px 0 0; padding:0 18px 0 0">
+          <li>ما أكثر شيء يستهلك وقتك: <b>الجدول</b> أم <b>الغياب والبديل</b> أم <b>التقارير</b>؟</li>
+          <li>كم أداة تستخدم اليوم للتشغيل؟ وما أسماؤها؟</li>
+          <li>ما الميزة التي لو وُجدت ستجعلك تستبدل الأدوات الحالية فورًا؟</li>
+          <li>هل تفضّل حلًا يعمل داخل المتصفح ويُنتج تقارير PDF؟</li>
+          <li>لو جمعت لك 6 أدوات في منصة واحدة… ما السعر السنوي الذي تعتبره “عادلًا”؟</li>
+        </ol>
+
+        <div class="callout">
+          <b>الهدف من هذه الأسئلة:</b> تحديد الأولويات قبل البناء وتجنب ميزات غير مهمة.
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="javascript:void(0)">موافق — أرسل لي نسخة الاستبيان</a>
+          <a class="btn" href="javascript:void(0)">أريد تجربة نموذج أولي (Demo)</a>
+        </div>
+
+        <p class="small" style="margin-top:12px;">
+          للتواصل: <span class="mono">[ضع رقمك/إيميلك هنا]</span> — نسخة العرض: <span class="mono">Pitch v0.1</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p class="small">ملاحظة أمان: النسخة الأولى يمكن تصميمها لتعمل محليًا دون تخزين بيانات خارجية، حسب تفضيلات المدرسة.</p>
+      <p class="small mono">Document: school-toolkit-pitch.html</p>
+    </div>
+  </div>
+</body>
+</html>
