@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SchoolTimetable Pro — نظام الجدول الاحترافي للمدارس</title>
+  <meta name="description" content="نظام احترافي لبناء الجدول المدرسي عبر محرك تحقق صارم قبل التوليد + توليد نسخ متعددة مع تقييم جودة." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a33;
+      --card2:#0c1730;
+      --text:#eaf0ff;
+      --muted:#a9b6d4;
+      --line:rgba(255,255,255,.10);
+      --accent:#6aa3ff;
+      --accent2:#4fd1c5;
+      --warn:#ffcc66;
+      --danger:#ff6b6b;
+      --ok:#7dffb2;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--font);
+      background: radial-gradient(1100px 600px at 20% 10%, rgba(106,163,255,.15), transparent 60%),
+                  radial-gradient(900px 500px at 80% 30%, rgba(79,209,197,.12), transparent 55%),
+                  linear-gradient(180deg, #070c17, #0b1220 40%, #070c17);
+      color:var(--text);
+      line-height:1.65;
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(7,12,23,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+      min-width: 260px;
+    }
+    .logo{
+      width:34px;height:34px;border-radius:10px;
+      background: linear-gradient(135deg, rgba(106,163,255,.95), rgba(79,209,197,.95));
+      box-shadow: 0 10px 25px rgba(106,163,255,.18);
+      display:grid; place-items:center;
+    }
+    .brand h1{
+      font-size:14px;margin:0;font-weight:700;letter-spacing:.2px;
+    }
+    .brand span{
+      display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:1px;
+    }
+    .nav-links{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      font-size:12px; color:var(--muted);
+      justify-content:flex-end;
+    }
+    .nav-links a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:10px;
+      border: 1px solid transparent;
+    }
+    .nav-links a:hover{
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+    }
+
+    .hero{ padding:42px 0 18px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr} }
+
+    .card{
+      background: linear-gradient(180deg, rgba(15,26,51,.92), rgba(12,23,48,.92));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card.pad{padding:22px}
+    .hero h2{
+      font-size:32px;line-height:1.25;margin:0 0 10px;
+      letter-spacing:.2px;
+    }
+    .hero p{ margin:0 0 16px; color: var(--muted); font-size:14px; }
+    .badges{ display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 16px; }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-size:12px;
+      color: var(--text);
+    }
+    .badge small{color:var(--muted);font-weight:600}
+    .cta{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      font-weight:700;
+      font-size:13px;
+      background: rgba(255,255,255,.03);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(106,163,255,.55)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(106,163,255,.95), rgba(79,209,197,.90));
+      border-color: transparent;
+      color:#071021;
+      box-shadow: 0 16px 40px rgba(106,163,255,.22);
+    }
+    .btn.primary:hover{border-color:transparent}
+    .btn .icon{width:18px;height:18px}
+    .panel{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .panel h3{margin:0 0 8px;font-size:14px}
+    .panel ul{margin:0; padding:0 18px 0 0; color:var(--muted); font-size:13px}
+    .panel li{margin:7px 0}
+
+    .section{padding:18px 0}
+    .section h3{ margin:0 0 10px; font-size:18px; letter-spacing:.2px; }
+    .section p{margin:0;color:var(--muted);font-size:14px}
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (max-width: 900px){ .grid-3{grid-template-columns:1fr} }
+
+    .feat{
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      height:100%;
+    }
+    .feat .top{ display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+    .feat .ico{
+      width:34px;height:34px;border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(106,163,255,.10);
+      display:grid; place-items:center;
+    }
+    .feat h4{margin:0;font-size:14px}
+    .feat p{margin:0;color:var(--muted);font-size:13px}
+
+    .steps{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 900px){ .steps{grid-template-columns:1fr} }
+    .step{
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .step .num{
+      width:34px;height:34px;border-radius:12px;
+      background: rgba(79,209,197,.14);
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      font-weight:900;
+    }
+    .step h4{margin:0 0 6px;font-size:14px}
+    .step p{margin:0;color:var(--muted);font-size:13px}
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      margin-top:10px;
+      overflow:hidden;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .table th, .table td{
+      padding:12px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      vertical-align:top;
+    }
+    .table th{
+      text-align:right;
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+      font-weight:800;
+    }
+    .table td{color:var(--muted)}
+    .table tr:last-child td{border-bottom:none}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      font-size:12px;
+      background: rgba(255,255,255,.02);
+      color: var(--text);
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .pill.ok{border-color: rgba(125,255,178,.35); color: var(--ok); background: rgba(125,255,178,.08)}
+    .pill.warn{border-color: rgba(255,204,102,.35); color: var(--warn); background: rgba(255,204,102,.08)}
+    .pill.danger{border-color: rgba(255,107,107,.35); color: var(--danger); background: rgba(255,107,107,.08)}
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (max-width: 900px){ .two-col{grid-template-columns:1fr} }
+    .list{
+      margin:0;
+      padding:0 18px 0 0;
+      color: var(--muted);
+      font-size:13px;
+    }
+    .list li{margin:8px 0}
+    .note{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color: var(--muted);
+      font-size:13px;
+    }
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      background: rgba(255,255,255,.02);
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      color: var(--text);
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    .faq p{margin:8px 0 0; color:var(--muted); font-size:13px}
+    .footer{
+      padding:28px 0 44px;
+      color: var(--muted);
+      border-top:1px solid var(--line);
+      margin-top:24px;
+      font-size:13px;
+    }
+    .footer-grid{
+      display:grid; gap:12px;
+      grid-template-columns: 1.2fr .8fr;
+      align-items:start;
+    }
+    @media (max-width:900px){.footer-grid{grid-template-columns:1fr}}
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (max-width: 900px){.kpi{grid-template-columns:1fr}}
+    .kpi .box{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .kpi .box b{display:block;font-size:16px}
+    .kpi .box span{color:var(--muted);font-size:12px}
+    .small{ font-size:12px;color:var(--muted) }
+    .divider{height:1px;background:var(--line);margin:12px 0}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="العودة إلى صفحة المنصة الرئيسية">
+          <div class="logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7 7h10v10H7V7Z" stroke="#071021" stroke-width="2" opacity=".95"/>
+              <path d="M7 12h10" stroke="#071021" stroke-width="2" opacity=".95"/>
+              <path d="M12 7v10" stroke="#071021" stroke-width="2" opacity=".95"/>
+            </svg>
+          </div>
+          <div>
+            <h1>SchoolTimetable Pro</h1>
+            <span>نظام الجدول الاحترافي للمدارس</span>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="روابط الصفحة">
+          <a href="index.html">⬅ العودة للصفحة الرئيسية</a>
+          <a href="#problem">المشكلة</a>
+          <a href="#how">كيف يعمل</a>
+          <a href="#rules">القواعد</a>
+        <a href="#visual-rules">شرح بصري</a>
+          <a href="#scope">نطاق v1</a>
+          <a href="#reports">المخرجات</a>
+          <a href="#faq">الأسئلة</a>
+          <a href="#contact">تواصل</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <section class="card pad" aria-label="القسم الرئيسي">
+          <h2>جدول مدرسي صحيح… قبل أن تضيّع وقتك في التعديل</h2>
+          <p>
+            محرك جدولة يفرض <b>تحققًا صارمًا</b> قبل التوليد، ثم ينتج <b>نسخًا متعددة</b> ويقيّم جودتها لتختار الأفضل.
+            مصمم لوكلاء ومديري المدارس الذين يريدون جدولًا قابلًا للتطبيق، لا مجرد توزيع عشوائي.
+          </p>
+
+          <div class="badges" role="list" aria-label="مزايا مختصرة">
+            <div class="badge" role="listitem"><span class="pill ok">Gatekeeper</span><small>تحقق قبل التوليد</small></div>
+            <div class="badge" role="listitem"><span class="pill warn">Versioning</span><small>نسخ متعددة</small></div>
+            <div class="badge" role="listitem"><span class="pill ok">Scoring</span><small>تقييم جودة</small></div>
+            <div class="badge" role="listitem"><span class="pill warn">Preferences</span><small>تفضيلات Soft/Hard</small></div>
+          </div>
+
+          <div class="cta">
+            <a class="btn primary" href="#contact">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12h16" stroke="#071021" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 6l6 6-6 6" stroke="#071021" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              اطلب عرضًا تجريبيًا
+            </a>
+            <a class="btn" href="#scope">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 7h10v10H7V7Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M7 12h10" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              شاهد نطاق v1 بوضوح
+            </a>
+          </div>
+
+          <div class="note" role="note">
+            <b>مهم:</b> لا نعِد بتكاملات خارجية في v1. التركيز على “صحة الجدول + وضوح الخطأ + نسخة قابلة للتطبيق”.
+          </div>
+        </section>
+
+        <aside class="card pad" aria-label="لماذا يهم">
+          <div class="panel">
+            <h3>لماذا ينجح هذا النهج؟</h3>
+            <ul>
+              <li>لا توليد قبل اكتمال الإسنادات وتطابق النصاب.</li>
+              <li>الفسحة تُدار كـ <b>Time Slot</b> (ضمن السعة) — بدون استثناءات مربكة.</li>
+              <li>القيود الصارمة <b>Hard</b> توقف التوليد فورًا عند التعارض مع تقرير تشخيصي.</li>
+              <li>توليد نسخ متعددة مع <b>Scoring</b> لتقليل التجريب العشوائي.</li>
+            </ul>
+          </div>
+
+          <div class="kpi" aria-label="نقاط قياس الجودة">
+            <div class="box"><b>وضوح</b><span>سبب الفشل + الكيان + الإجراء</span></div>
+            <div class="box"><b>حوكمة</b><span>نسخ محفوظة + مقارنة</span></div>
+            <div class="box"><b>تطبيقية</b><span>تقارير للمدرسة/المعلم/الفصل</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- PROBLEM -->
+      <section id="problem" class="section">
+        <h3>المشكلة التي تعاني منها المدارس عند بناء الجدول يدويًا</h3>
+        <p>
+          الجدول ليس “ترتيب حصص” فقط؛ هو توزيع موارد بشرية على شبكة زمنية مع قيود متشابكة:
+          نصاب المعلم، الحجز، التفريغ، سعة الفصل، والبواقي. أي خطأ صغير ينتج فوضى في التعديل.
+        </p>
+
+        <div class="grid-3" aria-label="نقاط الألم">
+          <div class="feat">
+            <div class="top">
+              <div class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 9v4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M21 12a9 9 0 1 1-9-9" stroke="currentColor" stroke-width="2"/>
+                  <path d="M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>تضييع وقت</h4>
+            </div>
+            <p>تعديلات متكررة بسبب أخطاء تتضح متأخرًا عند محاولة التوليد أو الطباعة.</p>
+          </div>
+
+          <div class="feat">
+            <div class="top">
+              <div class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M20 17l-3 3-1-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>صعوبة التحقق</h4>
+            </div>
+            <p>غياب نظام يضمن تطابق النصاب والبواقي قبل تشغيل الجدول.</p>
+          </div>
+
+          <div class="feat">
+            <div class="top">
+              <div class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2l3 7h7l-5.5 4 2.2 7L12 16l-6.7 4 2.2-7L2 9h7l3-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>فوضى النسخ</h4>
+            </div>
+            <p>تجربة “نسخ مختلفة” بدون معيار جودة واضح يجعل القرار شخصيًا لا هندسيًا.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOLUTION OVERVIEW -->
+      <section class="section">
+        <h3>الحل: محرك تحقق + توليد نسخ + تقييم جودة</h3>
+        <p>
+          النظام يفرض إغلاق البيانات أولًا (الإسناد + النصاب + البواقي) ثم يولد نسخًا متعددة
+          عبر توزيع موجّه (Guided Random) ضمن القيود الصارمة، ويحسب مؤشرات جودة للنسخ لاختيار الأفضل.
+        </p>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how" class="section">
+        <h3>كيف يعمل النظام؟ (خطوات واضحة)</h3>
+        <div class="steps" aria-label="خطوات التشغيل">
+          <div class="step"><div class="num">1</div><div><h4>تهيئة المدرسة</h4><p>إعداد الفصل الدراسي، المراحل/الفصول، وتحديد أيام الأسبوع (الأحد–الخميس).</p></div></div>
+          <div class="step"><div class="num">2</div><div><h4>تعريف شبكة الزمن</h4><p>عدد حصص متغير لكل يوم + تحديد الفسحة كـ <b>Time Slot</b> داخل السعة.</p></div></div>
+          <div class="step"><div class="num">3</div><div><h4>إدخال المعلمين والقيود</h4><p>تفريغ الأيام + حجز حصص محددة للمعلم (Blocking) عند الحاجة.</p></div></div>
+          <div class="step"><div class="num">4</div><div><h4>إدخال المواد وخطة الحصص</h4><p>تحديد ساعات كل مادة لكل فصل أسبوعيًا، مع احتساب الفسحة ضمن المجموع.</p></div></div>
+          <div class="step"><div class="num">5</div><div><h4>الإسناد</h4><p>ربط معلم–مادة–فصل (TeachingAssignment) حتى لا توجد “بواقي”.</p></div></div>
+          <div class="step"><div class="num">6</div><div><h4>التحقق Gatekeeper</h4><p>يتوقف النظام إذا فشل أي قيد صارم Hard مع تقرير تشخيص (السبب + الكيان + الإجراء).</p></div></div>
+          <div class="step"><div class="num">7</div><div><h4>توليد نسخ + تقييم + تصدير</h4><p>توليد نسخ (V1/V2/V3…) ثم مقارنة الجودة (Scoring) ثم تصدير النتائج.</p></div></div>
+        </div>
+
+        <div class="note">
+          <b>ملاحظة تشغيلية:</b> يمكن إضافة تفضيلات الحصص كمستوى <b>Soft</b> (يوجه ويقيّم) أو <b>Hard</b> (يلزم ويوقف التوليد إذا تعارض).
+        </div>
+      </section>
+
+      <!-- HARD VS SOFT -->
+      <section id="rules" class="section">
+        <h3>قواعد Hard / Soft — بشكل واضح بدون لبس</h3>
+
+        <table class="table" aria-label="Hard vs Soft">
+          <thead>
+            <tr><th>النوع</th><th>المعنى</th><th>السلوك عند التعارض</th><th>أمثلة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill danger">Hard</span></td>
+              <td>قيد إلزامي لا يُكسر (يشبه Policy)</td>
+              <td><b>إيقاف التوليد</b> + تقرير تشخيصي قابل للتنفيذ</td>
+              <td>تفريغ أيام، حجز حصص، تطابق نصاب، بواقي إسناد، تفضيل حصة “Hard”</td>
+            </tr>
+            <tr>
+              <td><span class="pill ok">Soft</span></td>
+              <td>تفضيل لتحسين الجودة (لا يمنع الجدول)</td>
+              <td>لا يوقف التوليد؛ يدخل في <b>Scoring</b> لتحديد النسخة الأفضل</td>
+              <td>العربي يفضَّل حصص 1/3/4، أحمد رياضيات يفضَّل 4/5…</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          <b>سياسة v1:</b> عند فشل Hard لا يحدث “تجاوز تلقائي”. يتم إيقاف التوليد (Strict) وإظهار السبب والإصلاح المقترح.
+        </div>
+      </section>
+
+
+      <!-- VISUAL HARD/SOFT EXPLAINER -->
+      <section id="visual-rules" class="section">
+        <h3>قواعد Hard / Soft — شرح بصري يفهمه أي وكيل خلال دقيقة</h3>
+        <p>
+          في نظامنا يوجد نوعان من القواعد: <b>قواعد إلزامية (Hard)</b> تمنع التوليد عند مخالفتها،
+          و<b>قواعد تفضيل (Soft)</b> تحسّن جودة الجدول بدون إيقافه.
+        </p>
+
+        <div class="two-col" style="margin-top:14px">
+
+          <!-- HARD CARD -->
+          <div class="card pad" style="border-color: rgba(255,107,107,.28); background: linear-gradient(180deg, rgba(255,107,107,.08), rgba(12,23,48,.92));">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px">
+              <span class="pill danger">Hard</span>
+              <h4 style="margin:0;font-size:15px">قواعد إلزامية لا تُكسر</h4>
+            </div>
+            <p style="margin:0 0 10px;color:var(--muted);font-size:13px">
+              إذا تعارضت مع الواقع، النظام <b>يتوقف فورًا</b> ويعطيك تقريرًا: السبب + الكيان + كيف تُصلح.
+            </p>
+
+            <div class="panel" style="border-color: rgba(255,107,107,.20); background: rgba(255,107,107,.05)">
+              <h3 style="margin:0 0 8px">أمثلة واقعية (Hard)</h3>
+              <ul style="margin:0; padding:0 18px 0 0; color:var(--muted); font-size:13px">
+                <li><b>تفريغ يوم:</b> أحمد غير متفرغ الأربعاء ← لا يمكن وضع أي حصة له الأربعاء.</li>
+                <li><b>حجز حصص:</b> يوسف محجوز الحصة 6 الخميس ← لا يمكن وضع حصة له هناك.</li>
+                <li><b>نصاب:</b> نصاب خالد 18 حصة ← يجب أن يساوي 18 بالضبط.</li>
+                <li><b>سعة الفصل:</b> الفصل سعته 30 حصة أسبوعيًا ← يجب أن يساوي 30.</li>
+                <li><b>بواقي إسناد:</b> مادة لم تُسند لمعلم ← يمنع التوليد حتى تُغلق.</li>
+              </ul>
+            </div>
+
+            <div class="note" style="border-color: rgba(255,107,107,.25); background: rgba(255,107,107,.06)">
+              <b>الناتج عند المخالفة:</b> لا يتم توليد أي نسخة، وتظهر رسالة واضحة قابلة للتنفيذ.
+            </div>
+          </div>
+
+          <!-- SOFT CARD -->
+          <div class="card pad" style="border-color: rgba(125,255,178,.25); background: linear-gradient(180deg, rgba(125,255,178,.07), rgba(12,23,48,.92));">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px">
+              <span class="pill ok">Soft</span>
+              <h4 style="margin:0;font-size:15px">تفضيلات لتحسين الجودة</h4>
+            </div>
+            <p style="margin:0 0 10px;color:var(--muted);font-size:13px">
+              النظام يحاول تحقيقها، وإذا لم يستطع، <b>يكمل التوليد</b> لكن يقلّل تقييم النسخة (Scoring).
+            </p>
+
+            <div class="panel" style="border-color: rgba(125,255,178,.18); background: rgba(125,255,178,.05)">
+              <h3 style="margin:0 0 8px">أمثلة واقعية (Soft)</h3>
+              <ul style="margin:0; padding:0 18px 0 0; color:var(--muted); font-size:13px">
+                <li><b>تفضيل مادة:</b> العربي يفضَّل في الحصص 1/3/4.</li>
+                <li><b>تفضيل معلم:</b> أحمد رياضيات يفضّل الحصص 4/5.</li>
+                <li><b>تقليل الفجوات:</b> يفضّل ألا ينتظر المعلم حصتين بين الدروس.</li>
+                <li><b>توزيع متوازن:</b> يفضّل عدم تكديس نفس المادة في يوم واحد قدر الإمكان.</li>
+              </ul>
+            </div>
+
+            <div class="note" style="border-color: rgba(125,255,178,.22); background: rgba(125,255,178,.06)">
+              <b>الناتج عند التعارض:</b> يتم توليد النسخة، لكن تُعطى “درجة جودة” أقل من نسخة أخرى.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Visual Flow -->
+        <div class="card pad" style="margin-top:16px">
+          <h4 style="margin:0 0 10px;font-size:15px">المشهد الكامل: ماذا يحدث أثناء التوليد؟</h4>
+
+          <div style="
+            display:grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap:10px;
+            align-items:center;
+          ">
+            <div class="panel" style="text-align:center">
+              <b>مدخلات المدرسة</b>
+              <div class="small">شبكة الزمن + مواد + معلمين + إسناد</div>
+            </div>
+
+            <div style="text-align:center; color:var(--muted); font-weight:900">←</div>
+
+            <div class="panel" style="text-align:center; border-color: rgba(255,107,107,.22)">
+              <b>فحص Hard</b>
+              <div class="small">نصاب + بواقي + تفريغ + حجز</div>
+            </div>
+
+            <div style="text-align:center; color:var(--muted); font-weight:900">←</div>
+
+            <div class="panel" style="text-align:center; border-color: rgba(125,255,178,.18)">
+              <b>توليد نسخ + Soft Scoring</b>
+              <div class="small">V1 / V2 / V3… ثم اختيار الأفضل</div>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:12px">
+            <div class="panel" style="border-color: rgba(255,107,107,.22); background: rgba(255,107,107,.04)">
+              <b style="color:var(--danger)">إذا فشل Hard</b>
+              <div class="small" style="margin-top:6px">
+                يتوقف التوليد وتظهر رسالة:
+                <b>ما الخطأ؟ من المتسبب؟ ماذا أفعل؟</b>
+              </div>
+            </div>
+
+            <div class="panel" style="border-color: rgba(125,255,178,.20); background: rgba(125,255,178,.04)">
+              <b style="color:var(--ok)">إذا نجح Hard</b>
+              <div class="small" style="margin-top:6px">
+                يولد النظام عدة نسخ ثم يعطيك <b>تقييم جودة</b> لاختيار النسخة الأقوى تشغيلًا.
+              </div>
+            </div>
+          </div>
+
+          <div class="note" style="margin-top:12px">
+            <b>الخلاصة التي تهم الوكيل:</b>  
+            نحن لا “ننتج جدول وخلاص” — نحن نضمن <b>صحة الجدول</b> أولًا، ثم نبحث عن <b>أفضل نسخة</b>.
+          </div>
+        </div>
+
+        <!-- Mini Story Example -->
+        <div class="card pad" style="margin-top:16px">
+          <h4 style="margin:0 0 10px;font-size:15px">مثال سريع (يحسم الفكرة)</h4>
+          <p style="margin:0 0 10px;color:var(--muted);font-size:13px">
+            عندك معلم رياضيات “أحمد” غير متفرغ الأربعاء (Hard)، ومعلم “يوسف” يفضّل عدم الحصة السادسة (Soft).
+          </p>
+          <ul class="list">
+            <li>النظام <b>لن</b> يضع أحمد الأربعاء إطلاقًا — وإلا سيوقف التوليد.</li>
+            <li>النظام <b>يحاول</b> إبعاد يوسف عن الحصة السادسة — وإن اضطر يضعها لكن يعطي النسخة درجة أقل.</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- SCOPE -->
+      <section id="scope" class="section">
+        <h3>نطاق v1 (مغلق بوضوح) — حتى لا يحدث توسع مبكر</h3>
+        <p>هذه الصفحة تعكس v1 كما هو: “محرك جدول احترافي” وليس منصة تشغيل كاملة بعد.</p>
+
+        <div class="two-col" aria-label="نطاق v1">
+          <div class="card pad">
+            <h4 style="margin:0 0 8px;font-size:15px;">ما الذي ستحصل عليه في v1</h4>
+            <ul class="list">
+              <li>أيام ثابتة: الأحد–الخميس + حصص متغيرة لكل يوم.</li>
+              <li>الفسحة ضمن السعة (Break = Time Slot) بإعداد واضح.</li>
+              <li>تفريغ أيام المعلم + حجز حصص (Blocking).</li>
+              <li>إسناد معلم–مادة–فصل وإغلاق البواقي قبل التوليد.</li>
+              <li>Gatekeeper (تحقق صارم) قبل تشغيل التوليد.</li>
+              <li>توليد نسخ متعددة (Versioning) + مقارنة النسخ بمؤشرات.</li>
+              <li>تفضيلات Soft/Hard للحصص (اختيارية) وفق سياسة Strict عند Hard.</li>
+              <li>مخرجات أساسية: عرض المدرسة + عرض المعلم + عرض الفصل + تقرير أخطاء.</li>
+              <li>تصدير مخرجات (PDF/Excel) كحزمة تقارير تشغيلية.</li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <h4 style="margin:0 0 8px;font-size:15px;">ما لا يدخل v1 (مؤجل رسميًا)</h4>
+            <ul class="list">
+              <li>منصة تشغيل مدرسية كاملة (Operating Platform Modules).</li>
+              <li>نظام غياب/حضور متقدم (يُبحث في v2).</li>
+              <li>حزمة تحليلات عميقة (Analytics Suite).</li>
+              <li>تكاملات خارجية (مثل نور) ضمن v1.</li>
+              <li>خوارزميات تحسين متقدمة (ILP/Metaheuristics) داخل v1.</li>
+              <li>Multi-school tenant (v1 = مدرسة واحدة لكل عميل).</li>
+            </ul>
+            <div class="note" style="margin-top:12px">
+              <b>خارطة الطريق:</b> ما سبق يمكن إدخاله لاحقًا كـ v2/v3 بعد تثبيت النواة.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VERSION COMPARISON MOCK -->
+      <section class="section">
+        <h3>مقارنة النسخ (مثال عرض) — اختيار مبني على معيار</h3>
+        <p>النظام يولد أكثر من نسخة ثم يقيّمها بمؤشرات جودة تشغيلية لتختار النسخة الأكثر “قابلية للتطبيق”.</p>
+
+        <table class="table" aria-label="مقارنة نسخ">
+          <thead>
+            <tr><th>النسخة</th><th>مؤشر الفجوات</th><th>توازن الأنصبة</th><th>مؤشر الاستقرار</th><th>ملاحظة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill warn">V1</span></td><td>4</td><td>82%</td><td><span class="pill warn">متوسط</span></td><td>صالحة، لكن يوجد تفاوت أعلى في توزيع الحصص.</td></tr>
+            <tr><td><span class="pill ok">V2</span></td><td>2</td><td>91%</td><td><span class="pill ok">جيد</span></td><td>توازن أفضل مع احترام القيود الصارمة.</td></tr>
+            <tr><td><span class="pill ok">V3</span></td><td>1</td><td>95%</td><td><span class="pill ok">ممتاز</span></td><td>أعلى جودة وفق التفضيلات Soft.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          <b>مهم:</b> هذه مؤشرات تشغيلية ستُحسب من بيانات المدرسة، وليست أرقامًا تسويقية ثابتة.
+        </div>
+      </section>
+
+      <!-- OUTPUTS & REPORTS -->
+      <section id="reports" class="section">
+        <h3>المخرجات والتقارير التشغيلية</h3>
+        <p>تقارير واضحة لتسليم الجدول وتشخيص الأخطاء قبل أن يتحول الموضوع إلى تعديل عشوائي.</p>
+
+        <div class="grid-3" aria-label="أنواع المخرجات">
+          <div class="feat">
+            <div class="top">
+              <div class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 7h16v13H4V7Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M8 3h8v4H8V3Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M8 11h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M8 15h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>عرض المدرسة</h4>
+            </div>
+            <p>جدول عام حسب الفصول/الأيام/الحصص مع إدراج الفسحة كخانة واضحة.</p>
+          </div>
+
+          <div class="feat">
+            <div class="top">
+              <div class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <h4>عرض المعلم</h4>
+            </div>
+            <p>جدول المعلم مع التزام الحجز/التفريغ وتوافق النصاب.</p>
+          </div>
+
+          <div class="feat">
+            <div class="top">
+              <div class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 6h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 14h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>عرض الفصل</h4>
+            </div>
+            <p>جدول فصل/شعبة مع عدد الحصص المتغير حسب اليوم.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <table class="table" aria-label="تقرير الأخطاء">
+          <thead>
+            <tr><th>نوع الخطأ</th><th>ما الذي يظهر للمستخدم؟</th><th>ماذا يتضمن التشخيص؟</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill danger">Mismatch</span> نصاب فصل</td><td>إيقاف التوليد</td><td>الفصل + السعة + مجموع ساعات المواد + الإجراء المقترح</td></tr>
+            <tr><td><span class="pill danger">Mismatch</span> نصاب معلم</td><td>إيقاف التوليد</td><td>المعلم + النصاب + مجموع الإسناد + خطوات تصحيح</td></tr>
+            <tr><td><span class="pill danger">Remaining</span> بواقي إسناد</td><td>منع التوليد</td><td>قائمة المواد/الفصول غير المسندة + أين تُعالج</td></tr>
+            <tr><td><span class="pill danger">Hard Rule</span> تعارض تفضيل إلزامي</td><td>إيقاف التوليد</td><td>القاعدة + المتاح فعليًا + مقترحات (توسيع/تحويل Soft/فك حجز)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section faq">
+        <h3>أسئلة شائعة</h3>
+
+        <details><summary>ماذا يحدث إذا تعارضت قواعد Hard؟</summary>
+          <p>يتوقف التوليد فورًا (Strict) ويظهر تقرير يوضح: القاعدة المتعارضة، المتاح فعليًا، ولماذا لم تعد قابلة للتنفيذ، مع اقتراحات تصحيح.</p>
+        </details>
+
+        <details><summary>هل يدعم عدد حصص مختلف لكل يوم؟</summary>
+          <p>نعم. الشبكة تسمح بتحديد عدد حصص متغير لكل يوم داخل الأسبوع (الأحد–الخميس).</p>
+        </details>
+
+        <details><summary>كيف تُدار الفسحة؟</summary>
+          <p>الفسحة تُعامل كـ Time Slot ضمن السعة (Break). هذا يبسط التحقق والتوليد والطباعة بدون استثناءات حسابية.</p>
+        </details>
+
+        <details><summary>هل يمكن توليد أكثر من نسخة للجدول؟</summary>
+          <p>نعم. يمكن توليد نسخ متعددة (V1/V2/V3…) مع مقارنة الجودة بمؤشرات واضحة لاختيار الأفضل.</p>
+        </details>
+
+        <details><summary>هل يوجد تصدير PDF وExcel؟</summary>
+          <p>نعم، الهدف في v1 هو تصدير تقارير تشغيلية بصيغ PDF وExcel. دون ادعاء تكامل خارجي في المرحلة الأولى.</p>
+        </details>
+
+        <details><summary>هل يوجد تكامل مع نظام نور؟</summary>
+          <p>ليس ضمن v1. يمكن بحثه لاحقًا ضمن خارطة الطريق بعد تثبيت النواة ومعايير الحوكمة.</p>
+        </details>
+      </section>
+
+      <!-- CTA -->
+      <section id="contact" class="section">
+        <div class="card pad">
+          <h3 style="margin:0 0 8px;">اطلب عرضًا تجريبيًا للمدرسة</h3>
+          <p style="margin:0 0 14px;">
+            ارسل بيانات المدرسة الأساسية (عدد الفصول/المعلمين/المرحلة) لنجهّز عرضًا عمليًا يوضح طريقة بناء الجدول والنسخ والتقارير.
+          </p>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3>بيانات سريعة للبدء</h3>
+              <ul>
+                <li>عدد الفصول/الشعب لكل مرحلة</li>
+                <li>عدد المعلمين + المواد</li>
+                <li>عدد الحصص لكل يوم + موقع الفسحة</li>
+                <li>قيود الحجز/التفريغ الأساسية</li>
+              </ul>
+              <div class="divider"></div>
+              <div class="small">* هذه البيانات تُستخدم فقط لتجهيز مثال واقعي للجدول.</div>
+            </div>
+
+            <div class="panel">
+              <h3>قنوات التواصل (ضع بياناتك)</h3>
+              <div class="small">واتساب: <b>[ضع رقمك هنا]</b></div>
+              <div class="small">هاتف: <b>[ضع رقمك هنا]</b></div>
+              <div class="small">بريد: <b>[ضع بريدك هنا]</b></div>
+              <div class="divider"></div>
+              <a class="btn primary" href="#" onclick="alert('ضع رابط الواتساب/الرقم هنا قبل العرض.'); return false;">تواصل الآن</a>
+            </div>
+          </div>
+
+          <div class="note">
+            <b>تنبيه مصداقية:</b> هذه الصفحة تعرض “نطاق v1 المقفل” لتفادي وعود خارج المرحلة. أي إضافة (غياب/تحليلات/تكامل) تكون خارطة طريق بعد اعتماد النواة.
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer" aria-label="التذييل">
+        <div class="footer-grid">
+          <div>
+            <b>SchoolTimetable Pro</b>
+            <div class="small">محرك تحقق صارم + توليد نسخ متعددة + تقييم جودة — مصمم للتطبيق الواقعي.</div>
+          </div>
+          <div>
+            <div class="small">© <span id="y"></span> — جميع الحقوق محفوظة</div>
+            <div class="small">ملف العرض: SchoolTimetable Pro.html</div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
